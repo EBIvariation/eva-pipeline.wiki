@@ -75,6 +75,16 @@ The `attrs` sub-document stores the information from the QUAL, FILTER and INFO c
 }
 ```
 
+The `st` nested document contains another array with population statistics. These statistics are uniquely identified by a study ID (`sid`), file ID (`fid`) and cohort/population ID (`cid`).
+
+Values stored include genotype counts, Minor Allele Frequency (MAF), Minor Genotype Frequency (MGF), number of missing alleles and missing genotypes.
+
+A default population "ALL" will be always created, in 2 different ways depending on the data available in the VCF:
+* For VCF with genotypes, all the column samples will be taken as input.
+* For aggregated VCF files, INFO fields must contain the relevant information (AC, AF and AN).
+
+In order to create extra population, a PED file listing how they are grouped must be provided.
+
 ```javascript
 {
     "_id" : "1_14147_T_C",
@@ -114,6 +124,21 @@ The `attrs` sub-document stores the information from the QUAL, FILTER and INFO c
             "fid" : "ERZ123186"
         }
     ],
+    ...
+}
+```
+
+The `annot` nested document contains 2 arrays with information as [reported by Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/vep_formats.html#default):
+
+* `ct`: Consequence type, including the Sequence Ontology (SO) number
+* `xrefs`: Transcripts and genes where the variant was placed
+
+At the moment there is no explicit tracking of which version of VEP was used to generate this information.
+
+```javascript
+{
+    "_id" : "1_14147_T_C",
+    ...
     "annot" : {
         "ct" : [
             {
@@ -155,6 +180,14 @@ The `attrs` sub-document stores the information from the QUAL, FILTER and INFO c
             }
         ]
     },
+```
+
+The `_at` nested document contains fields used for query optimization.
+
+```javascript
+{
+    "_id" : "1_14147_T_C",
+    ...
     "_at" : {
         "chunkIds" : [
             "1_14_1k",
