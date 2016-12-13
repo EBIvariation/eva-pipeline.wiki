@@ -2,11 +2,39 @@ The database used to store the variation data is [MongoDB](https://www.mongodb.c
 
 ## Variants
 
-```
+The root of this collection contains the core data about a reported variant: the genomic position where it was observed, the reference and alternate alleles, identifiers such as RS IDs (if any) and, for simple cases, the HGVS representation.
+
+```javascript
 {
     "_id" : "1_14147_T_C",
     "chr" : "1",
     "start" : 14147,
+    "end" : 14147,
+    "len" : 1,
+    "ref" : "T",
+    "alt" : "C",
+    "type" : "SNV",
+    "ids" : [ "TBGI000006" ],
+    "hgvs" : [
+        {
+            "type" : "genomic",
+            "name" : "1:g.14147T>C"
+        }
+    ],
+    ...
+}
+```
+
+The `files` nested document contains an array, with one entry per VCF file that reported the variant. A unique study ID (`sid`) and file ID (`fid`) must be specified at the time of running the pipeline. In the EVA, we use study and analysis accessions issued by [the ENA](www.ebi.ac.uk/ena).
+
+The `attrs` sub-document stores the information from the QUAL, FILTER and INFO columns, as well as an `src` field containing the first 8 columns as a compressed blob.
+
+`fm` contains the FORMAT column, and `samp` the sample genotypes. The most frequently observed genotype is stored under the `def` (default) key, whereas the rest point to the (0-based) position a sample with a non-default genotype was in the VCF. For instance, if the first sample was heterozygous, it would be represented as `"0/1" : [ 0 ]`. The -1 value is a replacement for the missing character in VCF, because Mongo doesn't support dots in keys well.
+
+```javascript
+{
+    "_id" : "1_14147_T_C",
+    ...
     "files" : [
         {
             "fid" : "ERZ312859",
@@ -43,24 +71,14 @@ The database used to store the variation data is [MongoDB](https://www.mongodb.c
             }
         }
     ],
-    "ids" : [ "TBGI000006" ],
-    "type" : "SNV",
-    "end" : 14147,
-    "len" : 1,
-    "ref" : "T",
-    "alt" : "C",
-    "_at" : {
-        "chunkIds" : [
-            "1_14_1k",
-            "1_1_10k"
-        ]
-    },
-    "hgvs" : [
-        {
-            "type" : "genomic",
-            "name" : "1:g.14147T>C"
-        }
-    ],
+    ...
+}
+```
+
+```javascript
+{
+    "_id" : "1_14147_T_C",
+    ...
     "st" : [
         {
             "maf" : 0.1818181872367859,
@@ -136,12 +154,18 @@ The database used to store the variation data is [MongoDB](https://www.mongodb.c
                 "src" : "ensemblGene"
             }
         ]
+    },
+    "_at" : {
+        "chunkIds" : [
+            "1_14_1k",
+            "1_1_10k"
+        ]
     }
 }
 ```
 
 ## Files
-```
+```javascript
 {
     "_id" : ObjectId("5763bf69a748d1a4374ec016"),
     "fname" : "merged_ref_v7_2_garys_cut_sorted_nochrprefix.vcf.gz",
