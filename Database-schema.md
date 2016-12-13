@@ -198,6 +198,11 @@ The `_at` nested document contains fields used for query optimization.
 ```
 
 ## Files
+
+This collection contains information about the files, including the study they belong to, the filename, the unique identifiers and the date when it was processed.
+
+The `samp` nested document contains a list of samples matching their name with the position they occupied in the VCF file.
+
 ```javascript
 {
     "_id" : ObjectId("5763bf69a748d1a4374ec016"),
@@ -205,8 +210,8 @@ The `_at` nested document contains fields used for query optimization.
     "fid" : "ERZ312859",
     "sname" : "Genomewide SNP variation reveals relationships among landraces and modern varieties of rice",
     "sid" : "PRJEB14378",
-    "date" : ISODate("2016-06-30T13:46:54.275Z"),
     "stype" : "Collection",
+    "date" : ISODate("2016-06-30T13:46:54.275Z"),
     "samp" : {
         "Aswina" : 0,
         "Azucena" : 1,
@@ -229,6 +234,17 @@ The `_at` nested document contains fields used for query optimization.
         "Tainung_67" : 18,
         "Zhen_Shan_97" : 19
     },
+```
+
+The `meta` nested document contains the VCF header in 2 different forms:
+
+* In plain text for direct consumption
+* Split in multiple sub-documents, to simplify the separate retrieval of some of them
+
+```javascript
+{
+    "_id" : ObjectId("5763bf69a748d1a4374ec016"),
+    ...
     "meta" : {
         "header" : "##fileformat=VCFv4.2\n##fileDate=20150721\n##source=PLINKv1.90\n##INFO=<ID=PR,Number=0,Type=Flag,Description=\"Provisional reference allele, may not be based on real reference genome\">\n##FORMAT=<ID=GT,Number=1,Type=String,Description=\"Genotype\">\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tAswina\tAzucena\tCypress\tDom_Sufid\tDular\tFR_13_A\tIR_64\tLTH\tM_202\tMinghui_63\tMoroberekan\tN_22\tNippon_Bare\tPokkali\tRayada\tSHZ2\tSadu_Cho\tSwarna\tTainung_67\tZhen_Shan_97\n",
         "FILTER" : [ ],
@@ -252,6 +268,25 @@ The `_at` nested document contains fields used for query optimization.
             }
         ]
     },
+    ...
+}
+```
+
+The `st` nested document contains the statistics associated to the file:
+
+* Number of samples
+* Number of variants
+* Number of SNPs
+* Number of short insertions and deletions (INDELs)
+* Number of variants that passed all the filters (if any filters applied)
+* Number of transitions
+* Number of transversions
+* Average quality (if quality scores were provided)
+
+```javascript
+{
+    "_id" : ObjectId("5763bf69a748d1a4374ec016"),
+    ...
     "st" : {
         "nSamp" : 20,
         "nVar" : 163811,
