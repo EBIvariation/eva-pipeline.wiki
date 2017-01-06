@@ -18,7 +18,7 @@ This preparation will at least involve loading a feature set for the genome asse
 ## Processing a genotyped VCF
 One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file listing the sample genotypes for each variant.
 
-First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Once normalized, variants are stored into the database (currently MongoDB).
+First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Once normalized, variants are stored into the database.
 
 Population statistics and annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.html) can optionally be generated and stored along with the core variant information. These processes are shared across multiple jobs (VCF processing, re-annotation, etc) and will be documented separately.
 
@@ -27,7 +27,7 @@ Population statistics and annotation from [Ensembl VEP](http://www.ensembl.org/i
 ## Processing an aggregated VCF
 One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file **not** listing sample genotypes. Given that statistics such as allele frequencies can't be calculated based on the genotypes, they are often provided in the INFO column.
 
-First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Population statistics can be optionally read from the INFO column. Once both these steps are finished, variants are stored into the database (currently MongoDB).
+First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Population statistics can be optionally read from the INFO column. Once both these steps are finished, variants are stored into the database.
 
 Annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.html) can optionally be generated and stored along with the core variant information. This process is shared across multiple jobs (VCF processing, re-annotation, etc) and will be documented separately.
 
