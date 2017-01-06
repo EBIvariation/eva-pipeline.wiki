@@ -16,7 +16,7 @@ It is not yet necessary to run this job in order to have a ready-to-use database
 This preparation will at least involve loading a feature set for the genome assembly the variation data is based on, to allow to translate from gene/transcript name to genomic coordinates.
 
 ## Processing a genotyped VCF
-One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file listing the sample genotypes for each variants.
+One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file listing the sample genotypes for each variant.
 
 First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Once normalized, variants are stored into the database (currently MongoDB).
 
@@ -25,7 +25,13 @@ Population statistics and annotation from [Ensembl VEP](http://www.ensembl.org/i
 [[images/genotyped_vcf_job.png|alt=Genotyped VCF job]]
 
 ## Processing an aggregated VCF
-TODO
+One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file **not** listing sample genotypes. Given that statistics such as allele frequencies can't be calculated based on the genotypes, they are often provided in the INFO column.
+
+First, the alleles from columns REF and ALT are normalized to ensure that different representations across multiple VCFs will be recognized as the same. More information about the normalization process can be found in [this presentation](https://docs.google.com/presentation/d/1WqSiT5AEEQF9jdIewdYIp-I0G5ozkFP3IikfCJZO1dc). Population statistics can be optionally read from the INFO column. Once both these steps are finished, variants are stored into the database (currently MongoDB).
+
+Annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.html) can optionally be generated and stored along with the core variant information. This process is shared across multiple jobs (VCF processing, re-annotation, etc) and will be documented separately.
+
+[[images/aggregated_vcf_job.png|alt=Aggregated VCF job]]
 
 ## Re-annotating variants (work in progress)
 TODO
