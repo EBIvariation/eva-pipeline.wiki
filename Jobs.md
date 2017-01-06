@@ -22,7 +22,8 @@ First, the alleles from columns REF and ALT are normalized to ensure that differ
 
 Population statistics and annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.html) can optionally be generated and stored along with the core variant information. These processes are shared across multiple jobs (VCF processing, re-annotation, etc) and will be documented separately.
 
-[[images/genotyped_vcf_job.png|alt=Genotyped VCF job]]
+<a href="images/genotyped_vcf_job.png">[[images/genotyped_vcf_job.png|alt=Genotyped VCF job]]</a>
+(Click on the diagram for fullscreen view)
 
 ## Processing an aggregated VCF
 One of the sources of data for the EVA ETL pipeline is a Variant Call Format (VCF) file **not** listing sample genotypes. Given that statistics such as allele frequencies can't be calculated based on the genotypes, they are often provided in the INFO column.
@@ -31,7 +32,8 @@ First, the alleles from columns REF and ALT are normalized to ensure that differ
 
 Annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.html) can optionally be generated and stored along with the core variant information. This process is shared across multiple jobs (VCF processing, re-annotation, etc) and will be documented separately.
 
-[[images/aggregated_vcf_job.png|alt=Aggregated VCF job]]
+<a href="images/aggregated_vcf_job.png">[[images/aggregated_vcf_job.png|alt=Aggregated VCF job]]</a>
+(Click on the diagram for fullscreen view)
 
 ## Re-annotating variants (work in progress)
 TODO
