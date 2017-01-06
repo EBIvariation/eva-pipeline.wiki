@@ -1,4 +1,6 @@
-The database used to store the variation data is [MongoDB](https://www.mongodb.com). The schema is comprised of 2 collections which will be described by example.
+The database technology used to store the variation data is [MongoDB](https://www.mongodb.com). The schema is comprised of 2 collections described below.
+
+It is recommended to store a single [genome assembly](http://www.ensembl.org/Help/Faq?id=216) per database: when processing a set of variants, they can be annotated using Ensembl [Variant Effect Predictor](http://www.ensembl.org/info/docs/tools/vep/index.html). If variants in the same genomic coordinates, but different assemblies or species, were stored in the same database, the annotation would be incorrect for some of them.
 
 ## Variants
 
