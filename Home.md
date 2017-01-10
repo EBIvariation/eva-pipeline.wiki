@@ -1,12 +1,12 @@
 ![European Variation Archive](https://avatars1.githubusercontent.com/u/6419333?v=3&s=200)
 
 ## What is the European Variation Archive (EVA)?
-An open-access database of all types of genetic variation data, from all species. It provides access to highly detailed, granular, raw variant data from human, animal and plant species. All users can download data from any study, or submit their own data to the archive. They can also query all variants in the EVA by study, gene, chromosomal location or dbSNP identifier using its Variant Browser.
+An open-access database of all types of genetic variation data, from all species. It provides access to highly detailed, granular, raw variant data from human, animal and plant species. All users can download data from any study, or submit their own data to the archive. They can also query all variants in the EVA by study, gene, chromosomal location or [reference SNP ID number (rs ID)](https://www.ncbi.nlm.nih.gov/books/NBK44417/#Content.what_is_a_reference_snp_or__rs_i) using its Variant Browser.
 
 You can visit the service at www.ebi.ac.uk/eva.
 
 ## What is the EVA pipeline?
-It is a bioinformatics pipeline that processes Variant Call Format (VCF) files, normalizes the variants listed in them, calculates statistics and annotates them using the Variant Effect Predictor developed by Ensembl. All this information is stored in a MongoDB database and can be easily queried by genomic region, gene name or RS ID, among others.
+It is a bioinformatics pipeline that processes Variant Call Format (VCF) files, normalizes the variants listed in them, calculates statistics and annotates them using the Variant Effect Predictor developed by Ensembl. All this information is stored in a MongoDB database and can be easily queried by genomic region, gene name or rs ID, among others.
 
 ## What problems does the EVA pipeline solve?
 The EVA infrastructure is portable, so anyone can set up their own server to store and query variation data. You only need to have Java installed, a relational database to track job progress, a MongoDB database to store the variant information, and you are ready to go!
