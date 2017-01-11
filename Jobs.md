@@ -92,7 +92,12 @@ Annotation from [Ensembl VEP](http://www.ensembl.org/info/docs/tools/vep/index.h
 (Click on the diagram for fullscreen view)
 
 ## Re-annotating variants (work in progress)
-TODO
+After and storing a set of annotated variants, it may be necessary to annotate them again due to reasons such as the following:
+
+1. A new, improved version of Ensembl VEP has been released
+2. A mistake happened when selecting the VEP cache
+
+This job will run VEP over all the variants loaded into a database and store the new annotations. In case 1, they will be added as a new set, whereas in case 2 the existing ones will be overwritten.
 
 ## Re-calculating statistics (work in progress)
 TODO
