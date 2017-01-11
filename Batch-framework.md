@@ -1,4 +1,3 @@
-## Batch framework
 Job workflows are implemented using [the Spring Batch framework](http://projects.spring.io/spring-batch/), whose main advantages are:
 
 * Automated tracking of job status
@@ -8,8 +7,8 @@ Job workflows are implemented using [the Spring Batch framework](http://projects
   * A step can be self-contained (tasklet), or made of reader + processor + writer(s)
 * Easy-to-replace components thanks to Spring's dependency injection
 
-## Database back-end
+## Spring Batch API
 
-The database used to store the variation data is [MongoDB](https://www.mongodb.com/). This technology provides advantages such as automated sharding and the ability to handle flexible schemas, with good support for arrays, maps, etc.
+Jobs must implement the [Job interface](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/Job.html).
 
-Please find more information about the EVA database design in [Database Schema](https://github.com/EBIvariation/eva-pipeline/wiki/Database-schema).
+Jobs can share sequences of steps known as "flows". These flows must implement the [Flow interface](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/job/flow/Flow.html).

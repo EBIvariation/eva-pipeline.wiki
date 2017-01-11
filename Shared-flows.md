@@ -1,4 +1,4 @@
-This section illustrates sequences of steps that are shared by multiple jobs. When using Spring Batch, these sequences must implement the [Flow interface](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/job/flow/Flow.html).
+This section illustrates sequences of steps that are shared by multiple jobs.
 
 The following flows are currently defined:
 

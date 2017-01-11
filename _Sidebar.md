@@ -1,10 +1,11 @@
 [[Home]]
 
-[[Architecture]]
-
-Pipeline design
-* [[Jobs]]
-* [[Shared flows]]
+Pipeline
+* [[Batch Framework]]
+* Design
+  * [[Jobs]]
+  * [[Shared flows]]
 
 Database
-* [[Schema|Database Schema]]
+* [[DBMS|MongoDB]]
+* [[Schema|MongoDB Schema]]

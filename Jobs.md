@@ -8,8 +8,6 @@ In order to do so, the following jobs are available:
 * Re-annotating variants (work in progress)
 * Re-calculating statistics (work in progress)
 
-When using Spring Batch, these jobs must implement the [Job interface](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/Job.html).
-
 Please note this section is a work in progress and more details about the structure of each job will be added in the future.
 
 ## Initializing the database (work in progress)
