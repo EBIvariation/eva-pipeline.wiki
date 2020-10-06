@@ -3,7 +3,7 @@ This section illustrates sequences of steps that are shared by multiple jobs.
 The following flows are currently defined:
 
 * Generate VEP annotation
-* Calculate population statistics (work in progress)
+* Calculate population statistics
 
 Please note this section is a work in progress and more details about the structure of each flow will be added in the future.
 
@@ -23,5 +23,26 @@ VEP creates a plain text file with the annotations, which is then read and loade
 <a href="images/annotation_flow.png">[[images/annotation_flow.png|alt=Annotation flow]]</a>
 (Click on the diagram for fullscreen view)
 
-## Calculate population statistics (work in progress)
-TODO
+## Calculate population statistics
+
+At the moment, only basic variant and source (file) statistics are calculated.
+
+### Variant statistics 
+
+Variant statistics aggregate _information across samples about a single variant, coming from a single source_ (where source is typically an analysis, roughly a VCF file). The statistics supported are:
+- Minor Allele Frequency (MAF, defined as ["second highest frequency"](https://en.wikipedia.org/wiki/Minor_allele_frequency))
+- Which one is the MAF allele
+- Mininum Genotype Frequency (MGF, defined as the frequency of the genotype with less appearances) 
+- Which one is the MGF genotype
+- How many missing alleles there are
+- How many missing genotypes there are
+- Genotype counts (for each genotype, how many appearances are there)
+
+
+### Source statistics
+
+Source statistics aggregate _information across variants and samples within a single source_. A variant source is typically an analysis, which is roughly equivalent to a single VCF file. The statistics supported are:
+- Number of samples
+- Number of variants
+- Number of indels
+- Average quality of the variants
