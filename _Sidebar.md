@@ -8,3 +8,6 @@ Pipeline design
 Database
 * [[DBMS|MongoDB]]
 * [[Schema|MongoDB Schema]]
+
+Tutorials
+* [[Population statistics|Population stats]]
