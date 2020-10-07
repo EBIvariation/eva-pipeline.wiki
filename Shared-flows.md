@@ -25,7 +25,12 @@ VEP creates a plain text file with the annotations, which is then read and loade
 
 ## Calculate population statistics
 
-At the moment, only basic variant and source (file) statistics are calculated.
+The process for calculating statistics starts selecting a study and an analysis, and then the list of relevant variants are queried. For each variant, genotypes and frequencies are accumulated. Also general variant counts are accumulated. These accumulations are stored in local files, and in a subsequent step, the files are loaded into the MongoDB collections.
+
+<a href="images/stats_flow.png">[[images/annotation_flow.png|alt=Annotation flow]]</a>
+(Click on the diagram for fullscreen view)
+
+At the moment, only basic variant and source (file) statistics are calculated:
 
 ### Variant statistics 
 
@@ -46,3 +51,4 @@ Source statistics aggregate _information across variants and samples within a si
 - Number of variants
 - Number of indels
 - Average quality of the variants
+
