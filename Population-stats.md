@@ -20,7 +20,7 @@ ALL.AF=AF
 where:
 
 - The first string until the dot (e.g. `AFR`) is the population name as it will appear in the EVA DB and website, and can be chosen by the EVA operator, except the fixed `ALL` population (for the whole sample set).
-- The string from the dot until the `=` character (e.g. `AC`) is the variable. It can only be one of AN (allele number), AC (allele count), AF (allele frequency). Providing AC requires providing AN too to be able to compute the frequency AC/AN.
+- The string from the dot until the `=` character (e.g. `AF`) is the variable. It can only be one of AN (allele number), AC (allele count), AF (allele frequency). Providing AC requires providing AN too to be able to compute the frequency AC/AN.
 - From the `=` character until the end (e.g. `AF_AFR`), that's the tag as it appears in the VCF, and can be whatever the submitter used.
 
 Note that the tag from the VCF is arbitrary. It could appear in the VCF as `FREQ_AFRICAN=0.4` and the line in the mapping file would be `AFR.AF=FREQ_AFRICAN`.
