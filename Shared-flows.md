@@ -21,6 +21,7 @@ FASTA files and VEP caches ready to be used together can be found in the Ensembl
 VEP creates a plain text file with the annotations, which is then read and loaded into the database along with the variants.
 
 <a href="images/annotation_flow.png">[[images/annotation_flow.png|alt=Annotation flow]]</a>
+
 (Click on the diagram for fullscreen view)
 
 ## Calculate population statistics
@@ -28,6 +29,7 @@ VEP creates a plain text file with the annotations, which is then read and loade
 The process for calculating statistics starts selecting a study and an analysis, and then the list of relevant variants are queried. For each variant, genotypes and frequencies are accumulated. Also general variant counts are accumulated. These accumulations are stored in local files, and in a subsequent step, the files are loaded into the MongoDB collections.
 
 <a href="images/stats_flow.png">[[images/stats_flow.png|alt=Statistics flow]]</a>
+
 (Click on the diagram for fullscreen view)
 
 At the moment, only basic variant and source (file) statistics are calculated:
